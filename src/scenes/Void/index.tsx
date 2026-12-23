@@ -1,7 +1,7 @@
 import { ParticleField } from '@/scenes/shared/ParticleField';
-import { SculptedType } from '@/scenes/shared/SculptedType';
 import dust from '@/shaders/void/dust.glsl?raw';
 import { LightRays } from './LightRays';
+import { Monument } from './Monument';
 import { Rings } from './Rings';
 import { Sculpture } from './Sculpture';
 import { SpectrumHalo } from './SpectrumHalo';
@@ -12,15 +12,7 @@ export function VoidScene() {
   return (
     <group>
       <LightRays />
-      <SculptedType
-        layer="voidType"
-        text="VOID"
-        size={2.7}
-        depth={0.5}
-        tracking={0.62}
-        luminance={0.34}
-        position={[0, 0.1, -3.2]}
-      />
+      <Monument />
       <Sculpture />
       <SpectrumHalo />
       <Rings />

@@ -1,13 +1,18 @@
-import type { ThreeElements } from '@react-three/fiber';
+import { useFrame, type ThreeElements } from '@react-three/fiber';
+import { useRef } from 'react';
+import type { Mesh } from 'three';
 import { useDisposable } from '@/hooks/useDisposable';
 import studio from '@/shaders/studio.glsl?raw';
 import fragmentShader from '@/shaders/type.frag.glsl?raw';
 import vertexShader from '@/shaders/type.vert.glsl?raw';
 import { createTypeGeometry } from '@/utils/typeGeometry';
 import { createMaterial } from './createMaterial';
-import type { Layer } from './presence';
+import { presence, type Layer } from './presence';
 
-type SculptedTypeProps = Omit<ThreeElements['mesh'], 'geometry' | 'material' | 'children'> & {
+type SculptedTypeProps = Omit<
+  ThreeElements['mesh'],
+  'geometry' | 'material' | 'children' | 'ref'
+> & {
   layer: Layer;
   text: string;
   size: number;
@@ -41,5 +46,10 @@ export function SculptedType({
     [layer, luminance],
   );
 
-  return <mesh {...props} geometry={geometry} material={material} />;
+  const mesh = useRef<Mesh>(null);
+  useFrame(() => {
+    if (mesh.current) mesh.current.visible = presence[layer].value > 0;
+  });
+
+  return <mesh {...props} ref={mesh} geometry={geometry} material={material} />;
 }
