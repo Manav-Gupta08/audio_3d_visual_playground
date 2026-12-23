@@ -13,7 +13,9 @@ varying vec3 vPositionWorld;
 
 void main() {
   float crest = exp(-vBelowCrest * 9.0);
-  float line = exp(-vBelowCrest * 60.0);
+  // Measured in pixels, so the line keeps one weight on slopes and at distance.
+  float pixel = fwidth(vBelowCrest);
+  float line = 1.0 - smoothstep(pixel * 0.4, pixel * 1.8, vBelowCrest);
   float strata = smoothstep(0.86, 1.0, sin(vBelowCrest * 34.0)) * exp(-vBelowCrest * 1.6);
 
   vec3 color = mix(uDeep * 0.45, uAccent * 0.06 + uDeep, uHaze);

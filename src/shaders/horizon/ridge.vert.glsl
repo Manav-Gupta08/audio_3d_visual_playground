@@ -25,7 +25,10 @@ void main() {
 
   // Lows lift the centre of the range and highs the far shoulders.
   float frequency = abs(position.x);
-  float level = texture2D(uSpectrum, vec2(0.02 + frequency * 0.9, 0.5)).r;
+  float level = 0.0;
+  for (int tap = -2; tap <= 2; tap++) {
+    level += texture2D(uSpectrum, vec2(0.04 + frequency * 0.85 + float(tap) * 0.022, 0.5)).r * 0.2;
+  }
   float lifted = shape * (0.75 + level * uIntensity * 1.15);
 
   // A valley keeps the centre open for the sun.
