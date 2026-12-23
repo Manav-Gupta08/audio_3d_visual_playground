@@ -10,7 +10,7 @@ import { withBarycentric } from '@/utils/edgeGeometry';
 import { createInstances, createSeeds } from '@/utils/instancing';
 import { impulse } from './impulse';
 
-const SHARD_COUNT = 220;
+const SHARD_COUNT = 170;
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
 /** Evenly distributed directions, so the shell has no clumps or gaps. */
