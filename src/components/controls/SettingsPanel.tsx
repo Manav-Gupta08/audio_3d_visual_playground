@@ -7,6 +7,7 @@ import { useExperienceStore } from '@/store/experienceStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { AmbienceControl } from './AmbienceControl';
 import { ColorPaletteSelector } from './ColorPaletteSelector';
+import { ShortcutLegend } from './ShortcutLegend';
 import { SnapshotButton } from './SnapshotButton';
 import { VisualizationSettings } from './VisualizationSettings';
 
@@ -52,6 +53,7 @@ function PanelContent() {
       <ColorPaletteSelector />
       <AmbienceControl />
       <SnapshotButton />
+      <ShortcutLegend />
       <button
         type="button"
         onClick={reset}
