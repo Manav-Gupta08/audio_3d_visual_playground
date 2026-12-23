@@ -16,22 +16,14 @@ export function LandingHero({ onEnter }: LandingHeroProps) {
   return (
     <motion.section
       aria-labelledby="title"
-      className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-end gap-[min(18vh,10rem)] px-6 pb-[max(9vh,3rem)] text-center"
+      className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-end px-6 pb-[max(9vh,3rem)] text-center"
       exit={{ opacity: 0, y: -18 }}
       transition={{ duration: 0.9, ease: EASE }}
     >
-      <motion.h1
-        id="title"
-        className="font-display flex flex-col items-center font-medium uppercase"
-        {...rise(0.1)}
-      >
-        <span className="text-[clamp(2.75rem,12vw,10rem)] leading-[0.95] tracking-[0.08em]">
-          Immersive
-        </span>
-        <span className="text-[clamp(0.95rem,2.9vw,2.4rem)] tracking-[0.2em]">
-          3D Audio-Visual Playground
-        </span>
-      </motion.h1>
+      {/* The visible title is sculpted in the 3D scene behind this layer. */}
+      <h1 id="title" className="sr-only">
+        Immersive 3D Audio-Visual Playground
+      </h1>
 
       <div className="flex flex-col items-center gap-3">
         <motion.p
