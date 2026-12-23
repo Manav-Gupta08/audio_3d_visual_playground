@@ -59,3 +59,24 @@
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
+
+.loading-sweep {
+  animation: loading-sweep 1.8s var(--ease-glide) infinite;
+}
+
+@keyframes loading-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-sweep {
+    width: 100%;
+    animation: none;
+    opacity: 0.4;
+  }
+}
