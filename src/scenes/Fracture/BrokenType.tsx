@@ -14,10 +14,13 @@ import { impulse } from './impulse';
 const TYPE = { text: 'FRACTURE', size: 1.9, tracking: 0.16 };
 const WIDTH = measureType(TYPE.text, TYPE.size, TYPE.tracking);
 const DEPTH = -4.6;
+/** The scene is framed from the right, so the word is turned to face that camera. */
+const OFFSET_X = -1.55;
+const TURN = 0.33;
 
 /** Splits extruded lettering into triangles that can each move on their own. */
 function createBrokenType() {
-  const type = createTypeGeometry(TYPE.text, { ...TYPE, depth: 0.4, curveSegments: 4 });
+  const type = createTypeGeometry(TYPE.text, { ...TYPE, depth: 0.4, bevel: 0, curveSegments: 3 });
   const geometry = type.index ? type.toNonIndexed() : type;
   if (geometry !== type) type.dispose();
 
@@ -45,7 +48,7 @@ export function BrokenType() {
   useFitScale(group, {
     width: WIDTH,
     depth: DEPTH,
-    share: 0.86,
+    share: 0.8,
     onScale: (object, scale) => {
       object.position.y = (1 - scale) * 7;
     },
@@ -65,7 +68,7 @@ export function BrokenType() {
   );
 
   return (
-    <group ref={group} position={[0, 0, DEPTH]}>
+    <group ref={group} position={[OFFSET_X, 0, DEPTH]} rotation={[0, TURN, 0]}>
       <mesh geometry={geometry} material={material} frustumCulled={false} />
     </group>
   );
