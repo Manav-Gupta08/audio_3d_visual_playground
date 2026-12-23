@@ -40,8 +40,8 @@ function Ring({ radius, tube, tilt, speed, phase }: RingProps) {
   useFrame(() => {
     if (!mesh.current) return;
     const drive = 1 + signal.mid * uniforms.uIntensity.value * 5;
-    mesh.current.rotation.x += frame.delta * speed * drive;
-    mesh.current.rotation.y += frame.delta * speed * 0.6 * drive;
+    mesh.current.rotation.x += frame.motion * speed * drive;
+    mesh.current.rotation.y += frame.motion * speed * 0.6 * drive;
   });
 
   return (

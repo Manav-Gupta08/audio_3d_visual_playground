@@ -22,7 +22,7 @@ export function Sculpture() {
   );
 
   useFrame(() => {
-    if (mesh.current) mesh.current.rotation.y += frame.delta * 0.08;
+    if (mesh.current) mesh.current.rotation.y += frame.motion * 0.08;
   });
 
   return (

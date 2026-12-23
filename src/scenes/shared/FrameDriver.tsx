@@ -5,6 +5,8 @@ import { signal } from '@/audio/signal';
 import { resolvePalette } from '@/config/palettes';
 import { useExperienceStore } from '@/store/experienceStore';
 import { audioEngine } from '@/store/playerStore';
+import { useSettingsStore } from '@/store/settingsStore';
+import { damp } from '@/utils/math';
 import { frame } from './frame';
 import { advancePresence } from './presence';
 import { uniforms } from './uniforms';
@@ -17,21 +19,25 @@ const COLOR_LAMBDA = 3.2;
 export function FrameDriver() {
   const environment = useExperienceStore((state) => state.environment);
   const phase = useExperienceStore((state) => state.phase);
+  const palette = useSettingsStore((state) => state.palette);
   const target = useMemo(() => {
-    const palette = resolvePalette('signature', environment);
+    const colors = resolvePalette(palette, environment);
     return {
-      accent: new Color(palette.accent),
-      secondary: new Color(palette.secondary),
-      deep: new Color(palette.deep),
+      accent: new Color(colors.accent),
+      secondary: new Color(colors.secondary),
+      deep: new Color(colors.deep),
     };
-  }, [environment]);
+  }, [environment, palette]);
 
   useFrame(({ gl }, rawDelta) => {
+    const settings = useSettingsStore.getState();
     const delta = Math.min(rawDelta, MAX_DELTA);
     frame.delta = delta;
-    frame.time += delta;
-    audioEngine.sample(delta);
+    frame.motion = delta * settings.speed;
+    frame.time += frame.motion;
+    audioEngine.sample(delta, settings.sensitivity);
 
+    uniforms.uIntensity.value = damp(uniforms.uIntensity.value, settings.intensity, 6, delta);
     uniforms.uTime.value = frame.time;
     uniforms.uBass.value = signal.bass;
     uniforms.uMid.value = signal.mid;

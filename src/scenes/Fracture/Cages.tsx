@@ -37,7 +37,7 @@ export function Cages() {
   );
 
   useFrame(() => {
-    const step = frame.delta * (0.1 + signal.mid * uniforms.uIntensity.value * 0.45);
+    const step = frame.motion * (0.1 + signal.mid * uniforms.uIntensity.value * 0.45);
     if (inner.current) {
       inner.current.rotation.y -= step;
       inner.current.rotation.x += step * 0.6;

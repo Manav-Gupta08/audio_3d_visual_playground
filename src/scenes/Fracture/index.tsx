@@ -16,7 +16,7 @@ export function FractureScene() {
   const body = useRef<Group>(null);
   useImpulse();
   useFrame(() => {
-    if (body.current) body.current.rotation.y += frame.delta * 0.06;
+    if (body.current) body.current.rotation.y += frame.motion * 0.06;
   });
 
   return (

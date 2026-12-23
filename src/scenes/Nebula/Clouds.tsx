@@ -35,7 +35,7 @@ export function Clouds() {
 
   useFrame(() => {
     const push = signal.mid * 1.6 + signal.treble * 0.5;
-    drift.value += frame.delta * (0.12 + push * uniforms.uIntensity.value);
+    drift.value += frame.motion * (0.12 + push * uniforms.uIntensity.value);
   });
 
   return (

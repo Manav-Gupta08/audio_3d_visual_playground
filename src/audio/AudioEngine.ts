@@ -126,9 +126,9 @@ export class AudioEngine {
   }
 
   /** Advances the shared signal by one frame. */
-  sample(delta: number) {
+  sample(delta: number, sensitivity: number) {
     if (this.graph) {
-      this.graph.analyzer.update(delta);
+      this.graph.analyzer.update(delta, sensitivity);
       return;
     }
     signal.beat = damp(signal.beat, 0, 5, delta);
