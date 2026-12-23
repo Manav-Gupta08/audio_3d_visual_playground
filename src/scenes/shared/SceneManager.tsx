@@ -2,11 +2,13 @@ import { useFrame } from '@react-three/fiber';
 import { useState, type ComponentType } from 'react';
 import type { EnvironmentId } from '@/config/environments';
 import { useExperienceStore } from '@/store/experienceStore';
+import { NebulaScene } from '../Nebula';
 import { VoidScene } from '../Void';
 import { presence } from './presence';
 
 const SCENES: Partial<Record<EnvironmentId, ComponentType>> = {
   void: VoidScene,
+  nebula: NebulaScene,
 };
 
 /**
