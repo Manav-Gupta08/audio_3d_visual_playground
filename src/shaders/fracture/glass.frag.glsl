@@ -4,6 +4,7 @@ uniform float uPulse;
 uniform float uIntensity;
 uniform float uPresence;
 uniform float uOpacity;
+uniform float uFocus;
 uniform vec3 uAccent;
 uniform vec3 uSecondary;
 uniform vec3 uDeep;
@@ -29,7 +30,8 @@ void main() {
   // Only facets turned towards the light carry a bright edge, so the eye gets
   // a few crisp lines instead of an even wireframe.
   float lit = pow(max(dot(normal, normalize(vec3(-0.5, 0.7, 0.55))), 0.0), 2.0);
-  float haze = smoothstep(16.0, 6.5, distance(cameraPosition, vPositionWorld));
+  // Relative to the focus distance, so it holds however far the camera steps back.
+  float haze = smoothstep(6.5, -3.0, distance(cameraPosition, vPositionWorld) - uFocus);
 
   float detail = uTreble * uIntensity;
   vec3 hue = mix(uAccent, uSecondary, vSeed);
