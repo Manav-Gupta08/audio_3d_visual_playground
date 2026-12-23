@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { AudioEngine } from '@/audio/AudioEngine';
 import { AudioLoadError, type PlaybackStatus, type Track } from '@/audio/audioTypes';
+import { useSettingsStore } from '@/store/settingsStore';
 import { clamp } from '@/utils/math';
 
 interface PlayerState {
@@ -10,12 +11,15 @@ interface PlayerState {
   error: string | null;
   volume: number;
   muted: boolean;
+  /** Never persisted: sound must always follow a deliberate action. */
+  ambience: boolean;
   loadFile: (file: File) => Promise<void>;
   togglePlay: () => void;
   seekTo: (seconds: number) => void;
   seekBy: (seconds: number) => void;
   setVolume: (volume: number) => void;
   toggleMute: () => void;
+  toggleAmbience: () => void;
   dismissError: () => void;
 }
 
@@ -28,6 +32,7 @@ export const usePlayerStore = create<PlayerState>()((set, get) => ({
   error: null,
   volume: INITIAL_VOLUME,
   muted: false,
+  ambience: false,
 
   loadFile: async (file) => {
     set({ loading: true, error: null });
@@ -67,6 +72,13 @@ export const usePlayerStore = create<PlayerState>()((set, get) => ({
     audioEngine.setVolume(get().volume, muted);
   },
 
+  toggleAmbience: () => {
+    const ambience = !get().ambience;
+    set({ ambience });
+    if (ambience) audioEngine.startAmbience(useSettingsStore.getState().ambienceVolume);
+    else audioEngine.stopAmbience();
+  },
+
   dismissError: () => set({ error: null }),
 }));
 
@@ -83,3 +95,7 @@ export const audioEngine = new AudioEngine({
   onError: (error) => usePlayerStore.setState({ error, status: 'paused' }),
 });
 audioEngine.setVolume(INITIAL_VOLUME, false);
+
+useSettingsStore.subscribe(({ ambienceVolume }, previous) => {
+  if (ambienceVolume !== previous.ambienceVolume) audioEngine.setAmbienceVolume(ambienceVolume);
+});

@@ -1,4 +1,5 @@
 import { clamp, damp } from '@/utils/math';
+import { AmbienceSynth } from './AmbienceSynth';
 import { AudioAnalyzer } from './AudioAnalyzer';
 import { AudioLoadError, type Track } from './audioTypes';
 import { assertPlayable, extensionOf, titleFromName } from './files';
@@ -35,6 +36,7 @@ export class AudioEngine {
   private volume = 1;
   private muted = false;
   private loadId = 0;
+  private ambience: AmbienceSynth | null = null;
 
   constructor(private readonly events: AudioEngineEvents) {
     this.element.preload = 'auto';
@@ -123,6 +125,23 @@ export class AudioEngine {
       const { context, gain } = this.graph;
       gain.gain.setTargetAtTime(this.outputGain, context.currentTime, GAIN_RAMP);
     }
+  }
+
+  /** Must follow a user gesture, like `play`. */
+  startAmbience(volume: number) {
+    const { context } = this.connect();
+    void context.resume();
+    this.ambience ??= new AmbienceSynth(context);
+    this.ambience.setVolume(volume);
+  }
+
+  stopAmbience() {
+    this.ambience?.stop();
+    this.ambience = null;
+  }
+
+  setAmbienceVolume(volume: number) {
+    this.ambience?.setVolume(volume);
   }
 
   /** Advances the shared signal by one frame. */

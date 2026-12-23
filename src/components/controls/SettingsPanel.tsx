@@ -5,6 +5,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { DURATION, EASE } from '@/config/motion';
 import { useExperienceStore } from '@/store/experienceStore';
 import { useSettingsStore } from '@/store/settingsStore';
+import { AmbienceControl } from './AmbienceControl';
 import { ColorPaletteSelector } from './ColorPaletteSelector';
 import { SnapshotButton } from './SnapshotButton';
 import { VisualizationSettings } from './VisualizationSettings';
@@ -49,6 +50,7 @@ function PanelContent() {
       </div>
       <VisualizationSettings />
       <ColorPaletteSelector />
+      <AmbienceControl />
       <SnapshotButton />
       <button
         type="button"
