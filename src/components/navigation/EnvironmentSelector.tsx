@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 import { ENVIRONMENTS, ENVIRONMENT_IDS } from '@/config/environments';
 import { DURATION, EASE } from '@/config/motion';
 import { useExperienceStore } from '@/store/experienceStore';
@@ -7,12 +8,23 @@ export function EnvironmentSelector() {
   const active = useExperienceStore((state) => state.environment);
   const setEnvironment = useExperienceStore((state) => state.setEnvironment);
 
+  // On narrow screens the row scrolls, so bring the active name into view.
+  const activeButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    activeButton.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+      inline: 'center',
+    });
+  }, [active]);
+
   return (
     <nav aria-label="Environments" className="panel max-w-full rounded-full p-1">
       <ul className="no-scrollbar flex overflow-x-auto rounded-full">
         {ENVIRONMENT_IDS.map((id) => (
           <li key={id} className="shrink-0">
             <button
+              ref={id === active ? activeButton : undefined}
               type="button"
               aria-pressed={id === active}
               onClick={() => setEnvironment(id)}
