@@ -55,7 +55,7 @@ export function DropZone() {
   return (
     <div
       aria-hidden={!active}
-      className={`bg-void/70 pointer-events-none absolute inset-0 z-50 grid place-items-center transition-opacity ${
+      className={`bg-void/75 backdrop-blur-xl pointer-events-none absolute inset-0 z-50 grid place-items-center transition-opacity ${
         active ? 'opacity-100 duration-75' : 'opacity-0 duration-500'
       }`}
     >

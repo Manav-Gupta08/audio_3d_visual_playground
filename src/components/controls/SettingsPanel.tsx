@@ -33,7 +33,7 @@ function PanelContent() {
       role="dialog"
       aria-label="Scene settings"
       tabIndex={-1}
-      className="panel no-scrollbar pointer-events-auto absolute top-24 right-(--gutter) z-30 flex max-h-[calc(100%-13rem)] w-[min(19rem,calc(100%-2*var(--gutter)))] flex-col gap-6 overflow-y-auto rounded-2xl !bg-(--panel-raised) p-5 !outline-none"
+      className="panel no-scrollbar pointer-events-auto absolute top-30 right-(--gutter) z-30 flex max-h-[calc(100%-15.5rem)] w-[min(19rem,calc(100%-2*var(--gutter)))] flex-col gap-6 overflow-y-auto rounded-2xl !bg-(--panel-raised) p-5 lg:top-22 lg:max-h-[calc(100%-12rem)] !outline-none"
       initial={{ opacity: 0, x: 24 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: 24 }}
