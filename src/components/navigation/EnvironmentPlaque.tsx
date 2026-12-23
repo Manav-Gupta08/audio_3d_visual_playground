@@ -9,7 +9,7 @@ export function EnvironmentPlaque() {
   const { name, description } = ENVIRONMENTS[environment];
 
   return (
-    <div aria-live="polite" className="max-w-[17rem]">
+    <div aria-live="polite" className="max-w-[17rem] [text-shadow:0_0_14px_rgba(5,5,5,0.85)]">
       <AnimatePresence mode="wait">
         <motion.div
           key={environment}

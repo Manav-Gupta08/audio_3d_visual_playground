@@ -33,6 +33,8 @@ void main() {
 
   vec3 reflected = reflect(-view, normal);
   vec3 color = horizonGlow(max(reflected.y, 0.0), reflected.x);
+  // Near water stays dark, which keeps the brightest light at the horizon.
+  color *= mix(0.22, 1.0, smoothstep(3.0, 34.0, range));
   color += uDeep * 0.5;
 
   // Nearly transparent when looking down, a mirror at grazing angles. The
