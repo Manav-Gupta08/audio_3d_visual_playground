@@ -6,7 +6,7 @@ import { FrameDriver } from './shared/FrameDriver';
 import { LandingTitle } from './shared/LandingTitle';
 import { PostEffects } from './shared/PostEffects';
 import { ReadySignal } from './shared/ReadySignal';
-import { VoidScene } from './Void';
+import { SceneManager } from './shared/SceneManager';
 
 export default function ExperienceViewport() {
   return (
@@ -20,7 +20,7 @@ export default function ExperienceViewport() {
       <FrameDriver />
       <CameraRig />
       <Backdrop />
-      <VoidScene />
+      <SceneManager />
       <LandingTitle />
       <PostEffects />
       <ReadySignal />
