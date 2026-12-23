@@ -4,6 +4,7 @@ import { Color } from 'three';
 import { signal } from '@/audio/signal';
 import { resolvePalette } from '@/config/palettes';
 import { useExperienceStore } from '@/store/experienceStore';
+import { audioEngine } from '@/store/playerStore';
 import { frame } from './frame';
 import { advancePresence } from './presence';
 import { uniforms } from './uniforms';
@@ -29,6 +30,7 @@ export function FrameDriver() {
     const delta = Math.min(rawDelta, MAX_DELTA);
     frame.delta = delta;
     frame.time += delta;
+    audioEngine.sample(delta);
 
     uniforms.uTime.value = frame.time;
     uniforms.uBass.value = signal.bass;
@@ -36,6 +38,7 @@ export function FrameDriver() {
     uniforms.uTreble.value = signal.treble;
     uniforms.uEnergy.value = signal.energy;
     uniforms.uBeat.value = signal.beat;
+    uniforms.uSpectrum.value.needsUpdate = true;
     uniforms.uViewHeight.value = gl.domElement.height;
 
     advancePresence(environment, phase === 'landing', delta);
