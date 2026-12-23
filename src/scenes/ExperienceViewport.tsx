@@ -13,6 +13,7 @@ import { LandingTitle } from './shared/LandingTitle';
 import { PostEffects } from './shared/PostEffects';
 import { ReadySignal } from './shared/ReadySignal';
 import { SceneManager } from './shared/SceneManager';
+import { ViewportGestures } from './shared/ViewportGestures';
 
 const MIN_DPR = 0.75;
 /** Resolution moves in steps, because every change reallocates the buffers. */
@@ -49,6 +50,7 @@ export default function ExperienceViewport() {
       />
       <ContextGuard />
       <FrameDriver />
+      <ViewportGestures />
       <CameraRig />
       <Backdrop />
       <SceneManager />

@@ -8,12 +8,14 @@ import { audioEngine } from '@/store/playerStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { damp } from '@/utils/math';
 import { frame } from './frame';
+import { interaction } from './interaction';
 import { advancePresence } from './presence';
 import { uniforms } from './uniforms';
 
 /** Longest step a single frame may advance, so a stall never causes a jump. */
 const MAX_DELTA = 1 / 20;
 const COLOR_LAMBDA = 3.2;
+const PULSE_LAMBDA = 1.7;
 
 /** Runs before everything else each frame and publishes shared values. */
 export function FrameDriver() {
@@ -44,6 +46,8 @@ export function FrameDriver() {
     uniforms.uTreble.value = signal.treble;
     uniforms.uEnergy.value = signal.energy;
     uniforms.uBeat.value = signal.beat;
+    interaction.pulse = damp(interaction.pulse, 0, PULSE_LAMBDA, delta);
+    uniforms.uPulse.value = interaction.pulse;
     uniforms.uSpectrum.value.needsUpdate = true;
     uniforms.uViewHeight.value = gl.domElement.height;
 

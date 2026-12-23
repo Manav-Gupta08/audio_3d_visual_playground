@@ -1,3 +1,4 @@
+import { FocusObject } from '@/scenes/shared/FocusObject';
 import { ParticleField } from '@/scenes/shared/ParticleField';
 import dust from '@/shaders/void/dust.glsl?raw';
 import { LightRays } from './LightRays';
@@ -13,9 +14,11 @@ export function VoidScene() {
     <group>
       <LightRays />
       <Monument />
-      <Sculpture />
       <SpectrumHalo />
-      <Rings />
+      <FocusObject environment="void">
+        <Sculpture />
+        <Rings />
+      </FocusObject>
       <ParticleField layer="void" count={DUST_COUNT} motion={dust} seed={11} />
     </group>
   );

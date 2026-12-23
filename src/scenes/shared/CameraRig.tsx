@@ -33,6 +33,7 @@ export function CameraRig() {
     fov: LANDING_FRAMING.fov,
     yaw: 0,
     pitch: 0,
+    zoom: 1,
   });
 
   usePointerParallax();
@@ -52,23 +53,25 @@ export function CameraRig() {
 
     pose.current.yaw = damp(
       pose.current.yaw,
-      interaction.pointer.x * PARALLAX_YAW,
+      interaction.orbit.yaw + interaction.pointer.x * PARALLAX_YAW,
       PARALLAX_LAMBDA,
       delta,
     );
     pose.current.pitch = damp(
       pose.current.pitch,
-      interaction.pointer.y * PARALLAX_PITCH,
+      interaction.orbit.pitch + interaction.pointer.y * PARALLAX_PITCH,
       PARALLAX_LAMBDA,
       delta,
     );
+
+    pose.current.zoom = damp(pose.current.zoom, interaction.zoom, PARALLAX_LAMBDA, delta);
 
     const fit = Math.max(1, REFERENCE_ASPECT / (size.width / size.height)) ** 0.75;
 
     spherical.setFromVector3(offset.copy(position).sub(target));
     spherical.theta += pose.current.yaw;
     spherical.phi += pose.current.pitch;
-    spherical.radius *= fit * (1 - signal.bass * 0.025);
+    spherical.radius *= fit * pose.current.zoom * (1 - signal.bass * 0.025);
     spherical.makeSafe();
 
     camera.position.setFromSpherical(spherical).add(target);

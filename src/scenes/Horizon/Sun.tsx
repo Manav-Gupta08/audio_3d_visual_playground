@@ -12,7 +12,8 @@ const RADIUS = 1.45;
 const HEIGHT = 2.35;
 const DEPTH = -3;
 
-function Disc({ mirrored }: { mirrored: boolean }) {
+/** An eclipsed sun over the vanishing point, or its reflection in the water. */
+export function Sun({ mirrored }: { mirrored: boolean }) {
   const own = useMemo(() => ({ uMirror: { value: mirrored ? 1 : 0 } }), [mirrored]);
   const body = useDisposable(
     () =>
@@ -45,15 +46,5 @@ function Disc({ mirrored }: { mirrored: boolean }) {
         <sphereGeometry args={[RADIUS, 96, 64]} />
       </mesh>
     </group>
-  );
-}
-
-/** An eclipsed sun over the vanishing point, with its reflection. */
-export function Sun() {
-  return (
-    <>
-      <Disc mirrored />
-      <Disc mirrored={false} />
-    </>
   );
 }

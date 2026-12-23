@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { Group } from 'three';
 import { frame } from '@/scenes/shared/frame';
+import { FocusObject } from '@/scenes/shared/FocusObject';
 import { ParticleField } from '@/scenes/shared/ParticleField';
 import splinters from '@/shaders/fracture/splinters.glsl?raw';
 import { BrokenType } from './BrokenType';
@@ -23,11 +24,13 @@ export function FractureScene() {
     <group>
       <BrokenType />
       <DepthPlanes />
-      <group ref={body}>
-        <Crystal />
-        <Shards />
-      </group>
-      <Cages />
+      <FocusObject environment="fracture">
+        <group ref={body}>
+          <Crystal />
+          <Shards />
+        </group>
+        <Cages />
+      </FocusObject>
       <ParticleField
         layer="fracture"
         count={SPLINTER_COUNT}

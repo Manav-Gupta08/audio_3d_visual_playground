@@ -1,3 +1,4 @@
+import { FocusObject } from '@/scenes/shared/FocusObject';
 import { ParticleField } from '@/scenes/shared/ParticleField';
 import { Ribbons } from '@/scenes/shared/Ribbons';
 import bursts from '@/shaders/nebula/bursts.glsl?raw';
@@ -14,17 +15,19 @@ export function NebulaScene() {
   return (
     <group>
       <ParticleField layer="nebula" count={STAR_COUNT} motion={stars} seed={21} />
-      <Clouds />
-      <Core />
-      <Ribbons
-        layer="nebula"
-        count={26}
-        segments={120}
-        curve={filamentCurve}
-        fragmentShader={filamentShader}
-        seed={22}
-      />
-      <ParticleField layer="nebula" count={BURST_COUNT} motion={bursts} seed={23} />
+      <FocusObject environment="nebula">
+        <Clouds />
+        <Core />
+        <Ribbons
+          layer="nebula"
+          count={26}
+          segments={120}
+          curve={filamentCurve}
+          fragmentShader={filamentShader}
+          seed={22}
+        />
+        <ParticleField layer="nebula" count={BURST_COUNT} motion={bursts} seed={23} />
+      </FocusObject>
     </group>
   );
 }
