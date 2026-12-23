@@ -11,7 +11,8 @@ varying vec4 vSeed;
 
 void main() {
   float bass = uBass * uIntensity;
-  float body = (1.0 - vAcross * vAcross) * smoothstep(1.0, 0.55, vAlong) * smoothstep(0.0, 0.08, vAlong);
+  // Clamped because multisampling can extrapolate just past the strand's edge.
+  float body = max(1.0 - vAcross * vAcross, 0.0) * smoothstep(1.0, 0.55, vAlong) * smoothstep(0.0, 0.08, vAlong);
   float charge = pow(fract(vSeed.w + uTime * (0.12 + vSeed.y * 0.12) - vAlong * 0.9), 9.0);
   vec3 color = mix(uAccent, uSecondary, vAlong);
   color = mix(color, vec3(1.0), charge * 0.4);
