@@ -1,12 +1,17 @@
 import { Bloom, EffectComposer, Noise, ToneMapping, Vignette } from '@react-three/postprocessing';
 import { BlendFunction, ToneMappingMode } from 'postprocessing';
+import { QUALITY } from '@/config/quality';
+import { useSettingsStore } from '@/store/settingsStore';
 
 /** Restrained finishing pass: only true highlights bloom, and grain hides banding. */
 export function PostEffects() {
+  const { multisampling, bloomLevels } = QUALITY[useSettingsStore((state) => state.quality)];
+
   return (
-    <EffectComposer multisampling={4}>
+    <EffectComposer multisampling={multisampling}>
       <Bloom
         mipmapBlur
+        levels={bloomLevels}
         intensity={0.7}
         radius={0.72}
         luminanceThreshold={0.55}
