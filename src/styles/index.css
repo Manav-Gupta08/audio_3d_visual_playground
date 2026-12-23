@@ -16,6 +16,7 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 13px;
+    font-variant-numeric: lining-nums;
     -webkit-font-smoothing: antialiased;
   }
 
