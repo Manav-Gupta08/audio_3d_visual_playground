@@ -50,6 +50,19 @@ export function Timeline() {
     }
   });
 
+  // Listening on the window catches releases that land outside the track.
+  const beginScrub = () => {
+    scrubbing.current = true;
+    const finish = () => {
+      window.removeEventListener('pointerup', finish);
+      window.removeEventListener('pointercancel', finish);
+      scrubbing.current = false;
+      if (input.current) seekTo(Number(input.current.value));
+    };
+    window.addEventListener('pointerup', finish);
+    window.addEventListener('pointercancel', finish);
+  };
+
   const trackPointer = (event: PointerEvent<HTMLDivElement>) => {
     const bounds = event.currentTarget.getBoundingClientRect();
     width.current = bounds.width;
@@ -92,15 +105,10 @@ export function Timeline() {
           defaultValue={0}
           disabled={duration === 0}
           className="absolute inset-0 size-full cursor-pointer opacity-0"
-          onPointerDown={() => (scrubbing.current = true)}
+          onPointerDown={beginScrub}
           onInput={(event) => {
             if (!scrubbing.current) seekTo(Number(event.currentTarget.value));
           }}
-          onPointerUp={(event) => {
-            scrubbing.current = false;
-            seekTo(Number(event.currentTarget.value));
-          }}
-          onPointerCancel={() => (scrubbing.current = false)}
         />
       </div>
       <span className="timecode text-mute min-w-[4ch]">{formatTimecode(duration)}</span>
