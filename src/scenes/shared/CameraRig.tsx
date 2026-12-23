@@ -1,4 +1,5 @@
 import { useFrame } from '@react-three/fiber';
+import { useReducedMotion } from 'framer-motion';
 import { useRef } from 'react';
 import { PerspectiveCamera, Spherical, Vector3 } from 'three';
 import { signal } from '@/audio/signal';
@@ -27,6 +28,8 @@ export function CameraRig() {
   const environment = useExperienceStore((state) => state.environment);
   const framing = phase === 'landing' ? LANDING_FRAMING : FRAMING[environment];
 
+  const parallax = useReducedMotion() ? 0 : 1;
+
   const pose = useRef({
     position: new Vector3(...LANDING_FRAMING.position),
     target: new Vector3(...LANDING_FRAMING.target),
@@ -53,13 +56,13 @@ export function CameraRig() {
 
     pose.current.yaw = damp(
       pose.current.yaw,
-      interaction.orbit.yaw + interaction.pointer.x * PARALLAX_YAW,
+      interaction.orbit.yaw + interaction.pointer.x * PARALLAX_YAW * parallax,
       PARALLAX_LAMBDA,
       delta,
     );
     pose.current.pitch = damp(
       pose.current.pitch,
-      interaction.orbit.pitch + interaction.pointer.y * PARALLAX_PITCH,
+      interaction.orbit.pitch + interaction.pointer.y * PARALLAX_PITCH * parallax,
       PARALLAX_LAMBDA,
       delta,
     );
@@ -71,7 +74,7 @@ export function CameraRig() {
     spherical.setFromVector3(offset.copy(position).sub(target));
     spherical.theta += pose.current.yaw;
     spherical.phi += pose.current.pitch;
-    spherical.radius *= fit * pose.current.zoom * (1 - signal.bass * 0.025);
+    spherical.radius *= fit * pose.current.zoom * (1 - signal.bass * 0.025 * parallax);
     spherical.makeSafe();
 
     camera.position.setFromSpherical(spherical).add(target);

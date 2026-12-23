@@ -1,5 +1,4 @@
 import { useFrame } from '@react-three/fiber';
-import { signal } from '@/audio/signal';
 import { frame } from '@/scenes/shared/frame';
 import { uniforms } from '@/scenes/shared/uniforms';
 
@@ -17,8 +16,10 @@ let previousBeat = 0;
 export function useImpulse() {
   useFrame(() => {
     const { value } = impulse.uImpulse;
-    if (signal.beat > previousBeat) velocity += KICK * uniforms.uIntensity.value;
-    previousBeat = signal.beat;
+    // The shared uniform already carries the reduced-motion attenuation.
+    const beat = uniforms.uBeat.value;
+    if (beat > previousBeat) velocity += KICK * beat * uniforms.uIntensity.value;
+    previousBeat = beat;
 
     const rest = uniforms.uPulse.value * 0.35;
     velocity += (STIFFNESS * (rest - value) - DAMPING * velocity) * frame.delta;
