@@ -12,6 +12,11 @@ export default defineConfig({
       output: {
         // Libraries change far less often than scenes, so cache them apart.
         manualChunks: (id) => {
+          // Named first: otherwise React would be pulled into a scene chunk and
+          // the landing page would have to download the whole renderer to start.
+          if (/node_modules\/(react|react-dom|scheduler|zustand)\/|vite\/preload-helper/.test(id)) {
+            return 'react';
+          }
           if (/node_modules\/three\//.test(id)) return 'three';
           if (/node_modules\/(@react-three|postprocessing)\//.test(id)) return 'scene-runtime';
           return undefined;
