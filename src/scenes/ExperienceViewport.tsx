@@ -6,6 +6,7 @@ import { useExperienceStore } from '@/store/experienceStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { Backdrop } from './shared/Backdrop';
 import { CameraRig } from './shared/CameraRig';
+import { CaptureTarget } from './shared/CaptureTarget';
 import { ContextGuard } from './shared/ContextGuard';
 import { FrameDriver } from './shared/FrameDriver';
 import { LANDING_FRAMING } from './shared/framing';
@@ -56,6 +57,7 @@ export default function ExperienceViewport() {
       <SceneManager />
       <LandingTitle />
       <PostEffects />
+      <CaptureTarget />
       <ReadySignal />
     </Canvas>
   );

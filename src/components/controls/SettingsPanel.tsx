@@ -6,6 +6,7 @@ import { DURATION, EASE } from '@/config/motion';
 import { useExperienceStore } from '@/store/experienceStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { ColorPaletteSelector } from './ColorPaletteSelector';
+import { SnapshotButton } from './SnapshotButton';
 import { VisualizationSettings } from './VisualizationSettings';
 
 export const SETTINGS_PANEL_ID = 'settings-panel';
@@ -48,6 +49,7 @@ function PanelContent() {
       </div>
       <VisualizationSettings />
       <ColorPaletteSelector />
+      <SnapshotButton />
       <button
         type="button"
         onClick={reset}
