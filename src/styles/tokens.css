@@ -1,0 +1,32 @@
+@theme {
+  --color-void: #050505;
+  --color-midnight: #090d16;
+  --color-navy: #101827;
+  --color-ink: #f4f5f7;
+  --color-mute: #a3abb9;
+  --color-faint: #7d8696;
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-hairline-strong: rgba(255, 255, 255, 0.22);
+  --color-accent: var(--accent);
+
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Registered so the active hue can be transitioned rather than swapped. */
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #8b5cf6;
+}
+
+:root {
+  --accent: #8b5cf6;
+  --panel: rgba(9, 13, 22, 0.42);
+  --panel-raised: rgba(16, 24, 39, 0.55);
+  --gutter: clamp(0.75rem, 2vw, 1.75rem);
+  transition: --accent 1200ms var(--ease-glide);
+}
