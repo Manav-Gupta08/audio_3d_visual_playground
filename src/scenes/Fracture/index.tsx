@@ -2,9 +2,15 @@ import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { Group } from 'three';
 import { frame } from '@/scenes/shared/frame';
+import { ParticleField } from '@/scenes/shared/ParticleField';
+import splinters from '@/shaders/fracture/splinters.glsl?raw';
+import { BrokenType } from './BrokenType';
 import { Cages } from './Cages';
-import { useImpulse } from './impulse';
+import { DepthPlanes } from './DepthPlanes';
+import { impulse, useImpulse } from './impulse';
 import { Crystal, Shards } from './Shards';
+
+const SPLINTER_COUNT = 1800;
 
 export function FractureScene() {
   const body = useRef<Group>(null);
@@ -15,11 +21,20 @@ export function FractureScene() {
 
   return (
     <group>
+      <BrokenType />
+      <DepthPlanes />
       <group ref={body}>
         <Crystal />
         <Shards />
       </group>
       <Cages />
+      <ParticleField
+        layer="fracture"
+        count={SPLINTER_COUNT}
+        motion={splinters}
+        seed={63}
+        uniforms={impulse}
+      />
     </group>
   );
 }

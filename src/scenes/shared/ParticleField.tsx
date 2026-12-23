@@ -1,4 +1,4 @@
-import { PlaneGeometry } from 'three';
+import { PlaneGeometry, type IUniform } from 'three';
 import { useDisposable } from '@/hooks/useDisposable';
 import noise from '@/shaders/noise.glsl?raw';
 import particle from '@/shaders/particle.glsl?raw';
@@ -14,10 +14,12 @@ interface ParticleFieldProps {
   /** GLSL defining `Particle particle(vec4 seed)` plus any uniforms it reads. */
   motion: string;
   seed?: number;
+  /** Must be a stable reference: a new object rebuilds the material. */
+  uniforms?: Record<string, IUniform>;
 }
 
 /** GPU-animated billboards drawn in a single instanced call. */
-export function ParticleField({ layer, count, motion, seed = 1 }: ParticleFieldProps) {
+export function ParticleField({ layer, count, motion, seed = 1, uniforms }: ParticleFieldProps) {
   const geometry = useDisposable(
     () => createInstances(new PlaneGeometry(1, 1), count, { aSeed: createSeeds(count, seed) }),
     [count, seed],
@@ -30,8 +32,9 @@ export function ParticleField({ layer, count, motion, seed = 1 }: ParticleFieldP
         glow: true,
         vertexShader: noise + particle + motion + vertexShader,
         fragmentShader,
+        uniforms,
       }),
-    [layer, motion],
+    [layer, motion, uniforms],
   );
 
   return <mesh geometry={geometry} material={material} frustumCulled={false} />;
