@@ -1,4 +1,5 @@
 import { EnvironmentSelector } from './EnvironmentSelector';
+import { SoundSource } from './SoundSource';
 
 export function TopBar() {
   return (
@@ -8,6 +9,9 @@ export function TopBar() {
         <br />
         Audio-Visual Playground
       </p>
+      <div className="flex items-center justify-end gap-3 lg:col-start-3 lg:row-start-1">
+        <SoundSource />
+      </div>
       <div className="col-span-2 row-start-2 flex min-w-0 justify-center lg:col-span-1 lg:col-start-2 lg:row-start-1">
         <EnvironmentSelector />
       </div>
