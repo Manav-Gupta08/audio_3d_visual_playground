@@ -4,6 +4,7 @@ import { CameraRig } from './shared/CameraRig';
 import { ContextGuard } from './shared/ContextGuard';
 import { FrameDriver } from './shared/FrameDriver';
 import { LandingTitle } from './shared/LandingTitle';
+import { PostEffects } from './shared/PostEffects';
 import { ReadySignal } from './shared/ReadySignal';
 import { VoidScene } from './Void';
 
@@ -21,6 +22,7 @@ export default function ExperienceViewport() {
       <Backdrop />
       <VoidScene />
       <LandingTitle />
+      <PostEffects />
       <ReadySignal />
     </Canvas>
   );
