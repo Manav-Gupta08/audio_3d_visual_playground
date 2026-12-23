@@ -2,6 +2,7 @@ import { PerformanceMonitor } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 import { useState } from 'react';
 import { QUALITY } from '@/config/quality';
+import { useExperienceStore } from '@/store/experienceStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { Backdrop } from './shared/Backdrop';
 import { CameraRig } from './shared/CameraRig';
@@ -18,13 +19,19 @@ const MIN_DPR = 0.75;
 const DPR_STEP = 0.25;
 
 export default function ExperienceViewport() {
-  const { maxDpr } = QUALITY[useSettingsStore((state) => state.quality)];
-  // 1 is full resolution for the tier; sustained slow frames lower it.
-  const [headroom, setHeadroom] = useState(1);
+  const quality = useSettingsStore((state) => state.quality);
+  const environment = useExperienceStore((state) => state.environment);
+  const { maxDpr } = QUALITY[quality];
+
+  // 1 is full resolution for the tier. Sustained slow frames lower it, and it
+  // only recovers when the workload changes, so resolution never oscillates.
+  const workload = `${quality}/${environment}`;
+  const [headroom, setHeadroom] = useState({ workload, value: 1 });
+  if (headroom.workload !== workload) setHeadroom({ workload, value: 1 });
 
   const ceiling = Math.min(window.devicePixelRatio, maxDpr);
   const floor = Math.min(MIN_DPR, ceiling);
-  const steps = Math.round(((ceiling - floor) * headroom) / DPR_STEP);
+  const steps = Math.round(((ceiling - floor) * headroom.value) / DPR_STEP);
   const dpr = Math.min(ceiling, floor + steps * DPR_STEP);
 
   return (
@@ -35,10 +42,10 @@ export default function ExperienceViewport() {
       gl={{ antialias: false, alpha: false, powerPreference: 'high-performance' }}
     >
       <PerformanceMonitor
-        factor={1}
-        step={0.25}
-        flipflops={4}
-        onChange={({ factor }) => setHeadroom(factor)}
+        key={workload}
+        onDecline={() =>
+          setHeadroom((current) => ({ ...current, value: Math.max(0, current.value - 0.25) }))
+        }
       />
       <ContextGuard />
       <FrameDriver />
