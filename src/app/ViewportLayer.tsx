@@ -1,5 +1,5 @@
 import { AnimatePresence } from 'framer-motion';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { LoadingScreen } from '@/components/ui/LoadingScreen';
@@ -11,6 +11,16 @@ const ExperienceViewport = lazy(() => import('@/scenes/ExperienceViewport'));
 /** Owns the canvas and every state in which the canvas cannot be shown. */
 export function ViewportLayer() {
   const sceneReady = useExperienceStore((state) => state.sceneReady);
+
+  const contextLost = useExperienceStore((state) => state.contextLost);
+  const [canvasKey, setCanvasKey] = useState(0);
+
+  const rebuildCanvas = () => {
+    const { setContextLost, setSceneReady } = useExperienceStore.getState();
+    setSceneReady(false);
+    setContextLost(false);
+    setCanvasKey((key) => key + 1);
+  };
 
   if (!supportsWebGL2()) {
     return (
@@ -32,8 +42,15 @@ export function ViewportLayer() {
       )}
     >
       <Suspense fallback={null}>
-        <ExperienceViewport />
+        <ExperienceViewport key={canvasKey} />
       </Suspense>
+      {contextLost && (
+        <ErrorState
+          title="The graphics context was interrupted"
+          message="The browser paused 3D rendering, often after sleep or a driver reset. It usually returns within a few seconds. Your track keeps playing."
+          action={{ label: 'Rebuild the scene', onClick: rebuildCanvas }}
+        />
+      )}
       <AnimatePresence>{!sceneReady && <LoadingScreen key="loading" />}</AnimatePresence>
     </ErrorBoundary>
   );

@@ -1,4 +1,5 @@
 import { Canvas } from '@react-three/fiber';
+import { ContextGuard } from './shared/ContextGuard';
 import { FrameDriver } from './shared/FrameDriver';
 import { ReadySignal } from './shared/ReadySignal';
 
@@ -11,6 +12,7 @@ export default function ExperienceViewport() {
       gl={{ antialias: false, alpha: false, powerPreference: 'high-performance' }}
     >
       <color attach="background" args={['#050505']} />
+      <ContextGuard />
       <FrameDriver />
       <ReadySignal />
     </Canvas>
