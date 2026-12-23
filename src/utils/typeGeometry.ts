@@ -16,6 +16,15 @@ export interface TypeOptions {
   curveSegments?: number;
 }
 
+const advanceOf = (letter: string, size: number, tracking: number) =>
+  ((glyphs[letter]?.ha ?? 0) / typeface.resolution + tracking) * size;
+
+/** Width of a line in world units, without building any geometry. */
+export function measureType(text: string, size: number, tracking: number) {
+  const width = [...text].reduce((sum, letter) => sum + advanceOf(letter, size, tracking), 0);
+  return width - tracking * size;
+}
+
 /**
  * Extrudes a line of capitals, centred on the origin. Each vertex carries
  * `aGlyph` (letter position from -1 to 1, letter index) so shaders can move
@@ -24,15 +33,12 @@ export interface TypeOptions {
 export function createTypeGeometry(text: string, options: TypeOptions): BufferGeometry {
   const { size, depth, tracking = 0.08, bevel = 0.012, curveSegments = 6 } = options;
   const letters = [...text];
-  const advances = letters.map(
-    (letter) => ((glyphs[letter]?.ha ?? 0) / typeface.resolution + tracking) * size,
-  );
-  const width = advances.reduce((sum, advance) => sum + advance, 0) - tracking * size;
+  const width = measureType(text, size, tracking);
 
   const parts: BufferGeometry[] = [];
   let cursor = -width / 2;
   letters.forEach((letter, index) => {
-    const advance = advances[index] ?? 0;
+    const advance = advanceOf(letter, size, tracking);
     if (letter !== ' ') {
       const geometry = new TextGeometry(letter, {
         font,
