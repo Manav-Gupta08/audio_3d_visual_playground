@@ -4,15 +4,17 @@ import type { EnvironmentId } from '@/config/environments';
 import { useExperienceStore } from '@/store/experienceStore';
 import { AbyssScene } from '../Abyss';
 import { FractureScene } from '../Fracture';
+import { HorizonScene } from '../Horizon';
 import { NebulaScene } from '../Nebula';
 import { VoidScene } from '../Void';
 import { presence } from './presence';
 
-const SCENES: Partial<Record<EnvironmentId, ComponentType>> = {
+const SCENES: Record<EnvironmentId, ComponentType> = {
   void: VoidScene,
   nebula: NebulaScene,
   abyss: AbyssScene,
   fracture: FractureScene,
+  horizon: HorizonScene,
 };
 
 /**
@@ -32,6 +34,6 @@ export function SceneManager() {
 
   return mounted.map((id) => {
     const Scene = SCENES[id];
-    return Scene && <Scene key={id} />;
+    return <Scene key={id} />;
   });
 }
