@@ -1,4 +1,5 @@
 import { Canvas } from '@react-three/fiber';
+import { Backdrop } from './shared/Backdrop';
 import { CameraRig } from './shared/CameraRig';
 import { ContextGuard } from './shared/ContextGuard';
 import { FrameDriver } from './shared/FrameDriver';
@@ -12,10 +13,10 @@ export default function ExperienceViewport() {
       camera={{ position: [0, 0.4, 10], fov: 38, near: 0.1, far: 200 }}
       gl={{ antialias: false, alpha: false, powerPreference: 'high-performance' }}
     >
-      <color attach="background" args={['#050505']} />
       <ContextGuard />
       <FrameDriver />
       <CameraRig />
+      <Backdrop />
       <ReadySignal />
     </Canvas>
   );
