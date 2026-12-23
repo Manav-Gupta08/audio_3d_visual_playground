@@ -16,8 +16,8 @@ vec3 horizonGlow(float elevation, float azimuth) {
   float veil = exp(-height * 5.0);
   float centre = exp(-azimuth * azimuth * 2.6);
 
-  vec3 light = mix(uAccent, vec3(1.0), 0.55) * core * (0.35 + treble * 1.9);
-  light += uAccent * band * (0.22 + treble * 0.5);
+  vec3 light = mix(uAccent, vec3(1.0), 0.55) * core * (0.3 + treble * 0.75);
+  light += uAccent * band * (0.2 + treble * 0.32);
   light += mix(uSecondary, uDeep, 0.35) * veil * (0.06 + uEnergy * uIntensity * 0.07);
   return light * (0.18 + centre * 0.95);
 }

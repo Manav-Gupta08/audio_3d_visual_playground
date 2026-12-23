@@ -18,7 +18,7 @@ void main() {
 
   vec3 color = mix(uDeep * 0.45, uAccent * 0.06 + uDeep, uHaze);
   color += mix(uAccent, uSecondary, uHaze) * (crest * 0.08 + strata * 0.05);
-  color += mix(uAccent, vec3(1.0), 0.3) * line * (0.35 + uTreble * uIntensity * 0.8);
+  color += mix(uAccent, vec3(1.0), 0.3) * line * (0.24 + uTreble * uIntensity * 0.22);
   // Mist gathers at the waterline.
   color += uAccent * exp(-abs(vPositionWorld.y) * 0.9) * 0.05;
 
