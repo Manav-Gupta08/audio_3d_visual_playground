@@ -1,4 +1,5 @@
 import { Canvas } from '@react-three/fiber';
+import { CameraRig } from './shared/CameraRig';
 import { ContextGuard } from './shared/ContextGuard';
 import { FrameDriver } from './shared/FrameDriver';
 import { ReadySignal } from './shared/ReadySignal';
@@ -14,6 +15,7 @@ export default function ExperienceViewport() {
       <color attach="background" args={['#050505']} />
       <ContextGuard />
       <FrameDriver />
+      <CameraRig />
       <ReadySignal />
     </Canvas>
   );
