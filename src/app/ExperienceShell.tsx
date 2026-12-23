@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { AudioPlayer } from '@/components/audio/AudioPlayer';
 import { EnvironmentPlaque } from '@/components/navigation/EnvironmentPlaque';
 import { TopBar } from '@/components/navigation/TopBar';
 import { DURATION, EASE } from '@/config/motion';
@@ -13,7 +14,12 @@ export function ExperienceShell() {
       transition={{ duration: DURATION.scene, ease: EASE, delay: 0.5 }}
     >
       <TopBar />
-      <EnvironmentPlaque />
+      <div className="grid items-end gap-5 xl:grid-cols-[1fr_minmax(0,44rem)_1fr]">
+        <EnvironmentPlaque />
+        <div className="flex justify-center">
+          <AudioPlayer />
+        </div>
+      </div>
     </motion.div>
   );
 }
