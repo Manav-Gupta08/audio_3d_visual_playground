@@ -7,8 +7,8 @@ export interface Framing {
 }
 
 export const LANDING_FRAMING: Framing = {
-  position: [0, -0.35, 11.5],
-  target: [0, -0.45, 0],
+  position: [0, -0.2, 11.8],
+  target: [0, -0.3, 0],
   fov: 36,
 };
 

@@ -34,7 +34,7 @@ export function LandingTitle() {
   });
 
   return (
-    <group ref={group} position={[0, 1.3, DEPTH]}>
+    <group ref={group} position={[0, 1.62, DEPTH]}>
       <SculptedType layer="title" {...HEADLINE} depth={0.26} luminance={0.8} />
       <SculptedType layer="title" {...SUBLINE} depth={0.06} position={[0, -0.82, 0.1]} />
     </group>
