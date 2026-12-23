@@ -1,4 +1,5 @@
 import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { ExperienceShell } from '@/app/ExperienceShell';
 import { LandingHero } from '@/components/landing/LandingHero';
 import { useExperienceStore } from '@/store/experienceStore';
 
@@ -11,6 +12,7 @@ export function App() {
       <main className="bg-void relative h-full overflow-hidden">
         <AnimatePresence>
           {phase === 'landing' && <LandingHero key="landing" onEnter={enter} />}
+          {phase === 'experience' && <ExperienceShell key="shell" />}
         </AnimatePresence>
       </main>
     </MotionConfig>
