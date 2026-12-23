@@ -5,6 +5,7 @@ import { signal } from '@/audio/signal';
 import { resolvePalette } from '@/config/palettes';
 import { useExperienceStore } from '@/store/experienceStore';
 import { frame } from './frame';
+import { advancePresence } from './presence';
 import { uniforms } from './uniforms';
 
 /** Longest step a single frame may advance, so a stall never causes a jump. */
@@ -14,6 +15,7 @@ const COLOR_LAMBDA = 3.2;
 /** Runs before everything else each frame and publishes shared values. */
 export function FrameDriver() {
   const environment = useExperienceStore((state) => state.environment);
+  const phase = useExperienceStore((state) => state.phase);
   const target = useMemo(() => {
     const palette = resolvePalette('signature', environment);
     return {
@@ -35,6 +37,8 @@ export function FrameDriver() {
     uniforms.uEnergy.value = signal.energy;
     uniforms.uBeat.value = signal.beat;
     uniforms.uViewHeight.value = gl.domElement.height;
+
+    advancePresence(environment, phase === 'landing', delta);
 
     const blend = 1 - Math.exp(-COLOR_LAMBDA * delta);
     uniforms.uAccent.value.lerp(target.accent, blend);

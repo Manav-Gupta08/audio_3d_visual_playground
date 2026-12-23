@@ -4,6 +4,7 @@ import { CameraRig } from './shared/CameraRig';
 import { ContextGuard } from './shared/ContextGuard';
 import { FrameDriver } from './shared/FrameDriver';
 import { ReadySignal } from './shared/ReadySignal';
+import { VoidScene } from './Void';
 
 export default function ExperienceViewport() {
   return (
@@ -17,6 +18,7 @@ export default function ExperienceViewport() {
       <FrameDriver />
       <CameraRig />
       <Backdrop />
+      <VoidScene />
       <ReadySignal />
     </Canvas>
   );
