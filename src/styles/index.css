@@ -80,3 +80,11 @@
     opacity: 0.4;
   }
 }
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
