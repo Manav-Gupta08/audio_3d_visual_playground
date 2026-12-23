@@ -1,0 +1,18 @@
+import { Canvas } from '@react-three/fiber';
+import { FrameDriver } from './shared/FrameDriver';
+import { ReadySignal } from './shared/ReadySignal';
+
+export default function ExperienceViewport() {
+  return (
+    <Canvas
+      className="!absolute inset-0"
+      dpr={[1, 1.5]}
+      camera={{ position: [0, 0.4, 10], fov: 38, near: 0.1, far: 200 }}
+      gl={{ antialias: false, alpha: false, powerPreference: 'high-performance' }}
+    >
+      <color attach="background" args={['#050505']} />
+      <FrameDriver />
+      <ReadySignal />
+    </Canvas>
+  );
+}
