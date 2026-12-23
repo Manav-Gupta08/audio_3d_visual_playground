@@ -4,6 +4,8 @@ export interface Framing {
   position: readonly [number, number, number];
   target: readonly [number, number, number];
   fov: number;
+  /** Lowest the camera may sit, for scenes with a ground surface. */
+  floor?: number;
 }
 
 export const LANDING_FRAMING: Framing = {
@@ -17,5 +19,5 @@ export const FRAMING: Record<EnvironmentId, Framing> = {
   nebula: { position: [2.4, 1.2, 9.5], target: [0, 0, 0], fov: 48 },
   abyss: { position: [-1.6, -1.1, 9.2], target: [0, 0.7, 0], fov: 46 },
   fracture: { position: [3.2, 1.4, 9.4], target: [0, 0, 0], fov: 38 },
-  horizon: { position: [0, 1.15, 10], target: [0, 1.75, 0], fov: 44 },
+  horizon: { position: [0, 1.15, 10], target: [0, 1.75, 0], fov: 44, floor: 0.9 },
 };

@@ -14,7 +14,7 @@ export function Monument() {
   useFitScale(group, {
     width: WIDTH,
     depth: DEPTH,
-    share: 0.9,
+    share: 0.82,
     onScale: (object, scale) => {
       object.position.y = 0.1 + (1 - scale) * 6.5;
     },

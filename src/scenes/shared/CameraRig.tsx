@@ -78,6 +78,7 @@ export function CameraRig() {
     spherical.makeSafe();
 
     camera.position.setFromSpherical(spherical).add(target);
+    if (framing.floor !== undefined) camera.position.y = Math.max(camera.position.y, framing.floor);
     camera.lookAt(target);
     camera.fov = pose.current.fov;
     camera.updateProjectionMatrix();
