@@ -8,7 +8,7 @@ float fresnel(vec3 normal, vec3 view, float power) {
 vec3 studio(vec3 normal, vec3 view, vec3 accent, vec3 secondary, vec3 deep) {
   vec3 reflected = reflect(-view, normal);
 
-  float key = smoothstep(0.72, 0.98, dot(reflected, normalize(vec3(-0.45, 0.8, 0.4))));
+  float key = pow(max(dot(reflected, normalize(vec3(-0.45, 0.8, 0.4))), 0.0), 14.0);
   float strip = exp(-pow((reflected.x - 0.62) * 7.0, 2.0)) * smoothstep(-0.5, 0.5, reflected.y);
   float rim = fresnel(normal, view, 3.0);
   float sky = normal.y * 0.5 + 0.5;

@@ -18,7 +18,7 @@ Particle particle(vec4 seed) {
 
   float twinkle = pow(0.5 + 0.5 * sin(uTime * (1.0 + seed.w * 3.0) + seed.x * 90.0), 6.0);
   float treble = uTreble * uIntensity;
-  float glow = 0.22 + 0.5 * seed.w * seed.w + twinkle * (0.3 + treble * 6.0);
+  float glow = 0.18 + 0.42 * seed.w * seed.w + twinkle * (0.3 + treble * 6.0);
   float size = mix(0.008, 0.026, seed.w * seed.w) * (1.0 + twinkle * treble * 0.8);
   return Particle(position, size, glow, seed.y);
 }
