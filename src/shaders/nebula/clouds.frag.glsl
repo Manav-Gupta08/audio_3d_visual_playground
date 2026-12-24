@@ -11,13 +11,17 @@ uniform float uSteps;
 uniform vec3 uAccent;
 uniform vec3 uSecondary;
 
-varying vec3 vLocal;
-varying vec3 vEye;
+uniform vec3 uEye;
+
+varying vec3 vRay;
 
 const float RADIUS = 6.0;
+// The cloud is a flattened sphere, so distances are measured in stretched space.
+const vec3 STRETCH = vec3(1.0, 1.55, 1.0);
 
 float cloud(vec3 p) {
-  float r = length(p * vec3(1.0, 1.55, 1.0));
+  float r = length(p * STRETCH);
+  if (r >= RADIUS || r <= 0.35) return 0.0;
   float angle = 1.5 / (0.6 + r * 0.45) + uDrift * 0.35;
   float s = sin(angle);
   float c = cos(angle);
@@ -30,15 +34,20 @@ float cloud(vec3 p) {
 }
 
 void main() {
-  vec3 direction = normalize(vLocal - vEye);
+  vec3 direction = normalize(vRay);
+  gl_FragColor = vec4(0.0);
 
-  // Clip the ray to the bounding sphere.
-  float b = dot(vEye, direction);
-  float h = b * b - dot(vEye, vEye) + RADIUS * RADIUS;
-  if (h <= 0.0) discard;
+  // Clip the ray to the cloud, so no steps are spent on empty space.
+  vec3 eye = uEye * STRETCH;
+  vec3 ray = direction * STRETCH;
+  float a = dot(ray, ray);
+  float b = dot(eye, ray);
+  float h = b * b - a * (dot(eye, eye) - RADIUS * RADIUS);
+  if (h <= 0.0) return;
   float root = sqrt(h);
-  float near = max(-b - root, 0.0);
-  float far = -b + root;
+  float near = max((-b - root) / a, 0.0);
+  float far = (-b + root) / a;
+  if (far <= near) return;
 
   float stepSize = (far - near) / uSteps;
   // Interleaved gradient noise trades banding for fine grain.
@@ -51,7 +60,7 @@ void main() {
 
   for (int i = 0; i < 64; i++) {
     if (float(i) >= uSteps || transmittance < 0.03) break;
-    vec3 p = vEye + direction * travelled;
+    vec3 p = uEye + direction * travelled;
     float density = cloud(p);
     if (density > 0.004) {
       float r = length(p);
