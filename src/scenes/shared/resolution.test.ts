@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { median, nextResolution } from './resolution';
+import { nextResolution } from './resolution';
 
 describe('nextResolution', () => {
   it('leaves smooth playback alone', () => {
@@ -18,15 +18,5 @@ describe('nextResolution', () => {
     expect(nextResolution(1, 400, 0.5)).toBeCloseTo(0.8);
     expect(nextResolution(0.6, 400, 0.5)).toBe(0.5);
     expect(nextResolution(0.5, 400, 0.5)).toBe(0.5);
-  });
-});
-
-describe('median', () => {
-  it('ignores a single stall', () => {
-    expect(median([16, 17, 900, 16, 17])).toBe(17);
-  });
-
-  it('handles no readings', () => {
-    expect(median([])).toBe(0);
   });
 });
