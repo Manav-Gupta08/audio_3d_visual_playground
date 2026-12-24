@@ -78,7 +78,7 @@ media element ─┬─ analyser ── bands, spectrum, transients ── share
 
 ### Resilience
 
-- Quality tiers cap pixel ratio, particle count, multisampling, bloom and ray-march steps. Sustained slow frames lower the resolution further.
+- Quality tiers cap pixel ratio, particle count, multisampling, bloom and ray-march steps. When frames stay slow, resolution drops by only as much as the measured frame time calls for.
 - Lost WebGL contexts are restored automatically, with a manual rebuild as a fallback. Playback continues meanwhile.
 - A new file is probed before it replaces the current one, so a damaged file never interrupts playback.
 - `prefers-reduced-motion` slows the scene, removes parallax and softens flashes.
@@ -101,7 +101,7 @@ src/
 
 ## Built with
 
-React, TypeScript, Vite, Three.js, React Three Fiber, Drei, postprocessing, Zustand, Tailwind CSS, Framer Motion and Lucide.
+React, TypeScript, Vite, Three.js, React Three Fiber, postprocessing, Zustand, Tailwind CSS, Framer Motion and Lucide.
 
 Type is set in Cormorant Garamond, Inter and JetBrains Mono, all under the SIL Open Font License. The subset outlines used for 3D lettering ship with [their licence](src/assets/display.typeface.LICENSE).
 
