@@ -7,6 +7,7 @@ import skyVertex from '@/shaders/horizon/sky.vert.glsl?raw';
 import waterFragment from '@/shaders/horizon/water.frag.glsl?raw';
 import waterVertex from '@/shaders/horizon/water.vert.glsl?raw';
 import noise from '@/shaders/noise.glsl?raw';
+import noiseSlope from '@/shaders/noise.slope.glsl?raw';
 
 /** Drawn after mirrored geometry so that reflections sit inside the surface. */
 export const WATER_ORDER = 2;
@@ -37,7 +38,7 @@ export function WaterPlane() {
         layer: 'horizon',
         depthWrite: false,
         vertexShader: waterVertex,
-        fragmentShader: noise + sky + waterFragment,
+        fragmentShader: noise + noiseSlope + sky + waterFragment,
       }),
     [],
   );

@@ -4,15 +4,23 @@ uniform float uPresence;
 
 varying vec3 vPositionWorld;
 
-// Height of the water. Swells roll in from the horizon and grow with bass.
-float waterHeight(vec2 p) {
+// Slope of the water. Swells roll in from the horizon and grow with bass.
+vec2 waterSlope(vec2 p) {
   float bass = uBass * uIntensity;
-  float roll = sin(p.y * 0.85 - uTime * 1.5 + sin(p.x * 0.22) * 1.6);
-  float cross = sin(p.y * 1.7 + p.x * 0.6 - uTime * 2.1);
-  float chop = noise3(vec3(p * vec2(0.9, 2.2), uTime * 0.35));
-  float distance = length(p - vec2(0.0, -2.0));
-  float ring = sin(distance * 3.2 - uTime * 6.0) * exp(-distance * 0.22) * uPulse;
-  return roll * (0.012 + bass * 0.07) + cross * bass * 0.025 + chop * (0.03 + bass * 0.03) + ring * 0.06;
+
+  float roll = cos(p.y * 0.85 - uTime * 1.5 + sin(p.x * 0.22) * 1.6);
+  vec2 slope = roll * vec2(cos(p.x * 0.22) * 0.352, 0.85) * (0.012 + bass * 0.07);
+
+  slope += cos(p.y * 1.7 + p.x * 0.6 - uTime * 2.1) * vec2(0.6, 1.7) * bass * 0.025;
+
+  const vec2 CHOP = vec2(0.9, 2.2);
+  slope += noiseSlope3(vec3(p * CHOP, uTime * 0.35)).xy * CHOP * (0.03 + bass * 0.03);
+
+  vec2 outward = p - vec2(0.0, -2.0);
+  float distance = max(length(outward), 0.001);
+  float phase = distance * 3.2 - uTime * 6.0;
+  float ring = (cos(phase) * 3.2 - sin(phase) * 0.22) * exp(-distance * 0.22) * uPulse;
+  return slope + outward / distance * ring * 0.06;
 }
 
 void main() {
@@ -22,14 +30,8 @@ void main() {
 
   // Ripples flatten with distance, which also removes shimmer near the horizon.
   float calm = 1.0 / (1.0 + range * range * 0.0035);
-  const vec2 e = vec2(0.05, 0.0);
-  vec2 p = vPositionWorld.xz;
-  float h = waterHeight(p);
-  vec3 normal = normalize(vec3(
-    (h - waterHeight(p + e.xy)) / e.x * calm,
-    1.0,
-    (h - waterHeight(p + e.yx)) / e.x * calm
-  ));
+  vec2 slope = waterSlope(vPositionWorld.xz) * calm;
+  vec3 normal = normalize(vec3(-slope.x, 1.0, -slope.y));
 
   vec3 reflected = reflect(-view, normal);
   vec3 color = horizonGlow(max(reflected.y, 0.0), reflected.x);
