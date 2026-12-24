@@ -5,14 +5,27 @@ import {
   type BloomEffect,
   type EffectComposer as Composer,
 } from 'postprocessing';
+import { RGBFormat } from 'three';
 import { QUALITY } from '@/config/quality';
 import { useSettingsStore } from '@/store/settingsStore';
 
-/** No effect reads depth, so resolving it from the multisampled buffer is wasted. */
-function skipDepthResolve(composer: Composer | null) {
+/**
+ * Blending full-screen layers into a multisampled half-float buffer is what
+ * integrated graphics struggle with most. Packed HDR colour is half the size,
+ * and the alpha it drops is never read. No effect reads depth either, so
+ * resolving that is skipped.
+ */
+function slimBuffers(composer: Composer | null) {
   if (!composer) return;
-  composer.inputBuffer.resolveDepthBuffer = false;
-  composer.outputBuffer.resolveDepthBuffer = false;
+  const canPack = composer.getRenderer().extensions.has('EXT_color_buffer_float');
+  for (const buffer of [composer.inputBuffer, composer.outputBuffer]) {
+    buffer.resolveDepthBuffer = false;
+    if (canPack) {
+      buffer.texture.format = RGBFormat;
+      buffer.texture.internalFormat = 'R11F_G11F_B10F';
+    }
+    buffer.dispose();
+  }
 }
 
 /** The bright pass is blurred straight away, so half resolution looks the same. */
@@ -25,7 +38,7 @@ export function PostEffects() {
   const { multisampling, bloomLevels } = QUALITY[useSettingsStore((state) => state.quality)];
 
   return (
-    <EffectComposer ref={skipDepthResolve} multisampling={multisampling}>
+    <EffectComposer ref={slimBuffers} multisampling={multisampling}>
       <Bloom
         ref={halveBrightPass}
         mipmapBlur
