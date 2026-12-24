@@ -5,13 +5,14 @@ import { createMaterial } from '@/scenes/shared/createMaterial';
 import ceilingFragment from '@/shaders/abyss/ceiling.frag.glsl?raw';
 import floorFragment from '@/shaders/abyss/floor.frag.glsl?raw';
 import shaftFragment from '@/shaders/abyss/shafts.frag.glsl?raw';
+import shaftVertex from '@/shaders/abyss/shafts.vert.glsl?raw';
 import surfaceVertex from '@/shaders/abyss/surface.vert.glsl?raw';
 import water from '@/shaders/abyss/water.glsl?raw';
 import noise from '@/shaders/noise.glsl?raw';
-import shaftVertex from '@/shaders/void/rays.vert.glsl?raw';
 
 const CEILING_HEIGHT = 5.4;
 const FLOOR_HEIGHT = -4;
+const SHAFT_WIDTH = 26;
 
 /** The lit surface overhead and the seabed below, sharing one swell. */
 export function Water() {
@@ -49,21 +50,24 @@ export function Water() {
 }
 
 function ShaftPlane({ depth, phase }: { depth: number; phase: number }) {
-  const own = useMemo(() => ({ uPhase: { value: phase } }), [phase]);
+  const own = useMemo(
+    () => ({ uPhase: { value: phase }, uHalfWidth: { value: SHAFT_WIDTH / 2 } }),
+    [phase],
+  );
   const material = useDisposable(
     () =>
       createMaterial({
         layer: 'abyss',
         glow: true,
-        vertexShader: shaftVertex,
-        fragmentShader: noise + shaftFragment,
+        vertexShader: noise + shaftVertex,
+        fragmentShader: shaftFragment,
         uniforms: own,
       }),
     [own],
   );
   return (
     <mesh material={material} position={[0, 1.2, depth]} rotation={[0, 0, 0.16]}>
-      <planeGeometry args={[26, 13]} />
+      <planeGeometry args={[SHAFT_WIDTH, 13, 160, 3]} />
     </mesh>
   );
 }

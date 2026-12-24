@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { useDisposable } from '@/hooks/useDisposable';
 import { createMaterial } from '@/scenes/shared/createMaterial';
 import planeFragment from '@/shaders/fracture/plane.frag.glsl?raw';
-import planeVertex from '@/shaders/void/rays.vert.glsl?raw';
+import planeVertex from '@/shaders/fracture/plane.vert.glsl?raw';
 
 const PLANES = [
   { depth: -7.5, size: [17, 9.4], phase: 0.4 },

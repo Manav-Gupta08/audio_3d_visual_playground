@@ -11,15 +11,15 @@ export function LightRays() {
       createMaterial({
         layer: 'void',
         glow: true,
-        vertexShader,
-        fragmentShader: noise + fragmentShader,
+        vertexShader: noise + vertexShader,
+        fragmentShader,
       }),
     [],
   );
 
   return (
     <mesh material={material} position={[0, 0, -4]}>
-      <planeGeometry args={[22, 22]} />
+      <ringGeometry args={[0.1, 11, 320, 1]} />
     </mesh>
   );
 }

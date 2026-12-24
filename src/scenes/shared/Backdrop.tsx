@@ -38,8 +38,8 @@ export function Backdrop() {
         side: BackSide,
         depthWrite: false,
         depthTest: false,
-        vertexShader,
-        fragmentShader: noise + fragmentShader,
+        vertexShader: noise + vertexShader,
+        fragmentShader,
         uniforms: {
           ...uniforms,
           uGlowDirection: { value: new Vector3(0, 0, -1) },
@@ -61,7 +61,7 @@ export function Backdrop() {
 
   return (
     <mesh material={material} frustumCulled={false} renderOrder={-100}>
-      <icosahedronGeometry args={[1, 3]} />
+      <sphereGeometry args={[1, 72, 48]} />
     </mesh>
   );
 }
