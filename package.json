@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "description": "Immersive 3D Audio-Visual Playground: five browser-based 3D environments driven by real-time Web Audio analysis.",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=18.18"

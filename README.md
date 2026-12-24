@@ -111,6 +111,10 @@ React, TypeScript, Vite, Three.js, React Three Fiber, postprocessing, Zustand, T
 
 Type is set in Cormorant Garamond, Inter and JetBrains Mono, all under the SIL Open Font License. The subset outlines used for 3D lettering ship with [their licence](src/assets/display.typeface.LICENSE).
 
+## Licence
+
+The code is available under the [MIT Licence](LICENSE). The fonts keep their own licence, noted above.
+
 ## Author
 
 **Manav Gupta**
