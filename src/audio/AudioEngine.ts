@@ -3,6 +3,7 @@ import { AmbienceSynth } from './AmbienceSynth';
 import { AudioAnalyzer } from './AudioAnalyzer';
 import { AudioLoadError, type Track } from './audioTypes';
 import { assertPlayable, extensionOf, titleFromName } from './files';
+import { requestLiveInput, stopStream, type LiveInput } from './liveInput';
 import { signal } from './signal';
 
 const PROBE_TIMEOUT_MS = 15_000;
@@ -19,6 +20,8 @@ export interface AudioEngineEvents {
   onPlayingChange: (playing: boolean) => void;
   onDurationChange: (duration: number) => void;
   onError: (message: string) => void;
+  /** Listening stopped, whether from the page or from the browser's own controls. */
+  onLiveEnd: () => void;
 }
 
 /**
@@ -26,7 +29,9 @@ export interface AudioEngineEvents {
  *
  *   media element → analyser
  *                 → gain → speakers
+ *   live input    → analyser
  *
+ * Live input never reaches the speakers, where it would echo or feed back.
  * The analyser sits before the gain, so volume and mute never flatten the scene.
  */
 export class AudioEngine {
@@ -36,6 +41,8 @@ export class AudioEngine {
   private volume = 1;
   private muted = false;
   private loadId = 0;
+  private live: { stream: MediaStream; source: MediaStreamAudioSourceNode } | null = null;
+  private liveId = 0;
   private ambience: AmbienceSynth | null = null;
 
   constructor(private readonly events: AudioEngineEvents) {
@@ -95,6 +102,7 @@ export class AudioEngine {
   /** Must follow a user gesture: browsers keep audio suspended until then. */
   async play() {
     if (!this.objectUrl) return;
+    this.stopListening();
     const { context } = this.connect();
     try {
       if (context.state === 'suspended') await context.resume();
@@ -107,6 +115,42 @@ export class AudioEngine {
       }
       this.events.onError('This track could not be played.');
     }
+  }
+
+  /**
+   * Lets the scene follow a microphone or another tab instead of a file. Must
+   * follow a user gesture. Resolves to false when nothing was started.
+   */
+  async listen(input: LiveInput): Promise<boolean> {
+    const { context, analyzer } = this.connect();
+    const id = ++this.liveId;
+    const stream = await requestLiveInput(input);
+    if (!stream) return false;
+    // A file was played, or another input chosen, while permission was pending.
+    if (id !== this.liveId) {
+      stopStream(stream);
+      return false;
+    }
+
+    this.element.pause();
+    this.releaseLive();
+    analyzer.reset();
+    const source = context.createMediaStreamSource(stream);
+    source.connect(analyzer.node);
+    this.live = { stream, source };
+    stream.getAudioTracks()[0]?.addEventListener('ended', () => {
+      if (this.live?.stream === stream) this.stopListening();
+    });
+    await context.resume();
+    return true;
+  }
+
+  stopListening() {
+    this.liveId++;
+    if (!this.live) return;
+    this.releaseLive();
+    this.graph?.analyzer.reset();
+    this.events.onLiveEnd();
   }
 
   pause() {
@@ -151,6 +195,13 @@ export class AudioEngine {
       return;
     }
     signal.beat = damp(signal.beat, 0, 5, delta);
+  }
+
+  private releaseLive() {
+    if (!this.live) return;
+    this.live.source.disconnect();
+    stopStream(this.live.stream);
+    this.live = null;
   }
 
   /** Perceived loudness is roughly quadratic in slider position. */
