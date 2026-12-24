@@ -2,6 +2,8 @@
 
 > Where sound becomes something you can see.
 
+**[Open the live demo](https://manav-gupta08.github.io/audio_3d_visual_playground/)**
+
 Drop in a track and step inside it. Five 3D environments, each with its own geometry, shaders, camera and lighting, respond to live Web Audio analysis in the browser. No file to hand? Let it listen to your microphone or to music playing in another tab. Everything stays on your device: nothing is uploaded or recorded.
 
 ![Landing view with sculpted title](docs/images/landing.jpg)
@@ -35,6 +37,8 @@ npm run dev
 | `npm run typecheck`      | Typecheck without building                    |
 | `npm run format`         | Format with Prettier                          |
 | `npm run build:typeface` | Regenerate the outlines used for 3D lettering |
+
+Every push to `main` is checked and deployed to GitHub Pages by [a workflow](.github/workflows/deploy.yml). It needs **Settings → Pages → Source** set to **GitHub Actions** once. Any static host works too: publish the `dist` folder.
 
 ## Controls
 
