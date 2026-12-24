@@ -4,6 +4,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { DURATION, EASE } from '@/config/motion';
 import { usePlayerStore } from '@/store/playerStore';
 import { AudioUploader } from './AudioUploader';
+import { ListeningStatus, LiveInputButtons } from './LiveInput';
 import { PlaybackControls } from './PlaybackControls';
 import { TrackInformation } from './TrackInformation';
 import { VolumeControl } from './VolumeControl';
@@ -11,6 +12,7 @@ import { VolumeControl } from './VolumeControl';
 /** The bottom dock. Collapses to a single invitation until a track is loaded. */
 export function AudioPlayer() {
   const hasTrack = usePlayerStore((state) => state.track !== null);
+  const live = usePlayerStore((state) => state.live);
   const error = usePlayerStore((state) => state.error);
   const dismissError = usePlayerStore((state) => state.dismissError);
 
@@ -35,7 +37,9 @@ export function AudioPlayer() {
         )}
       </AnimatePresence>
 
-      {hasTrack ? (
+      {live ? (
+        <ListeningStatus input={live} />
+      ) : hasTrack ? (
         <div className="panel grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-3xl px-3 py-2 md:flex md:rounded-full md:py-1.5 md:pr-2 md:pl-1.5">
           <div className="col-span-2 row-start-2 flex min-w-0 items-center gap-3 md:order-1 md:flex-1">
             <PlaybackControls />
@@ -45,12 +49,14 @@ export function AudioPlayer() {
           </div>
           <div className="flex items-center md:order-3">
             <VolumeControl />
+            <LiveInputButtons />
             <AudioUploader />
           </div>
         </div>
       ) : (
-        <div className="panel rounded-full">
+        <div className="panel flex items-center rounded-full pr-1.5">
           <AudioUploader variant="prompt" />
+          <LiveInputButtons />
         </div>
       )}
     </section>

@@ -30,7 +30,7 @@ export function useKeyboardShortcuts() {
         if (settingsOpen) setSettingsOpen(false);
         return;
       }
-      if (phase === 'landing' || !player.track) return;
+      if (phase === 'landing' || !(player.track ?? player.live)) return;
 
       switch (event.key) {
         case ' ': {

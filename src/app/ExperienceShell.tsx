@@ -14,7 +14,7 @@ const DIMMED_OPACITY = 0.28;
 
 /** Floating chrome around the viewport. The layer itself never blocks the scene. */
 export function ExperienceShell() {
-  const playing = usePlayerStore((state) => state.status === 'playing');
+  const playing = usePlayerStore((state) => state.status === 'playing' || state.live !== null);
   const hasError = usePlayerStore((state) => state.error !== null);
   const settingsOpen = useExperienceStore((state) => state.settingsOpen);
   const dimmed = useIdle(IDLE_MS, playing && !settingsOpen && !hasError);

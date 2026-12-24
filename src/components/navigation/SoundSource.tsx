@@ -8,6 +8,7 @@ const BANDS = ['bass', 'mid', 'treble'] as const;
 /** Shows whether sound is reaching the scene, with a small live meter. */
 export function SoundSource() {
   const status = usePlayerStore((state) => state.status);
+  const live = usePlayerStore((state) => state.live);
   const muted = usePlayerStore((state) => state.muted);
   const bars = useRef<(HTMLSpanElement | null)[]>([]);
 
@@ -21,6 +22,7 @@ export function SoundSource() {
   let label = 'No track';
   if (status === 'paused') label = 'Paused';
   if (status === 'playing') label = muted ? 'Playing, muted' : 'Playing';
+  if (live) label = live === 'microphone' ? 'Microphone' : 'Shared tab';
 
   return (
     <div className="text-mute flex items-center gap-2.5" role="status">
