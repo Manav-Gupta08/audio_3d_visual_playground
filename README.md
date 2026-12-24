@@ -2,7 +2,7 @@
 
 > Where sound becomes something you can see.
 
-Drop in a track and step inside it. Five 3D environments, each with its own geometry, shaders, camera and lighting, respond to live Web Audio analysis in the browser. Files stay on your device: nothing is uploaded.
+Drop in a track and step inside it. Five 3D environments, each with its own geometry, shaders, camera and lighting, respond to live Web Audio analysis in the browser. No file to hand? Let it listen to your microphone or to music playing in another tab. Everything stays on your device: nothing is uploaded or recorded.
 
 ![Landing view with sculpted title](docs/images/landing.jpg)
 
@@ -41,6 +41,8 @@ npm run dev
 | Input                   | Action                         |
 | ----------------------- | ------------------------------ |
 | Drop a file anywhere    | Load and play it               |
+| Microphone button       | Follow live sound in the room  |
+| Shared tab button       | Follow sound from another tab  |
 | Drag the central object | Turn it                        |
 | Drag elsewhere          | Orbit the camera               |
 | Scroll or pinch         | Change distance                |
@@ -52,6 +54,8 @@ npm run dev
 
 The settings drawer holds visual intensity, sensitivity, motion speed, particle density, quality, colour palette, an optional ambient drone and PNG export. Preferences are saved locally.
 
+Sharing a tab's sound works in Chrome and Edge: pick the tab and leave its audio switched on. Live sound needs HTTPS or localhost.
+
 MP3 and WAV play everywhere. FLAC, OGG, Opus, M4A and AAC depend on the browser, and unsupported files are explained rather than failing silently.
 
 ## How it works
@@ -61,8 +65,10 @@ MP3 and WAV play everywhere. FLAC, OGG, Opus, M4A and AAC depend on the browser,
 ```text
 media element ─┬─ analyser ── bands, spectrum, transients ── shared signal
                └─ gain ────── speakers
+microphone or tab ─ analyser
 ```
 
+- Live input goes to the analyser only. Sending it to the speakers would cause echo or feedback.
 - The analyser sits before the gain node, so volume and mute never flatten the visuals.
 - Bass, mid, treble and energy are normalised against their own recent peak. Quiet masters move the scene as much as loud ones, and silence stays at zero.
 - Transients come from spectral flux with an adaptive threshold, not from a volume cutoff.
